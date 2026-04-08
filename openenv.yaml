@@ -1,0 +1,50 @@
+version: "1.0"
+name: "Cloud-SRE-Sim"
+description: "A simulated cloud infrastructure environment for SRE tasks."
+entrypoint: "python main.py"
+
+action_space:
+  type: "dict"
+  properties:
+    action_type:
+      type: "string"
+      enum: ["restart_service", "scale_service", "update_config", "get_logs", "list_services"]
+      description: "The type of action to perform."
+    service_name:
+      type: "string"
+      description: "Name of the service (e.g., 'api', 'auth', 'database', 'worker')."
+    value:
+      type: "string"
+      description: "Value for scaling (int string) or config updates."
+
+observation_space:
+  type: "dict"
+  properties:
+    services:
+      type: "array"
+      items:
+        type: "object"
+        properties:
+          name: {type: "string"}
+          status: {type: "string"}
+          cpu_usage: {type: "number"}
+          memory_usage: {type: "number"}
+          replicas: {type: "integer"}
+    logs:
+      type: "string"
+    message:
+      type: "string"
+
+tasks:
+  - id: "easy_recovery"
+    name: "Service Recovery"
+    difficulty: "easy"
+    description: "The 'auth' service is down. Identify and restart it."
+  - id: "medium_scaling"
+    name: "Resource Scaling"
+    difficulty: "medium"
+    description: "The 'worker' service is hitting CPU limits. Scale its replicas to 5."
+  - id: "hard_config"
+    name: "Cascade Failure Mitigation"
+    difficulty: "hard"
+    description: "The 'database' is rebooting due to a bad health check path. Fix the config 'health_path' to '/health' and ensure it stays up."
